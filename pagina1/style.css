@@ -1,0 +1,474 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: black;
+}
+header {
+  position: relative;
+  text-align: center;
+  color: white;
+}
+
+.foto-header {
+  width: 100%;
+  height: 500px;
+
+}
+
+header h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 300px;
+  font-family: 'Oswald', sans-serif;
+  color: black;
+}
+
+header h2 {
+  position: absolute;
+  top: 35%;
+  left: 18%;
+  text-align: center;
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  font-size: 130px;
+  text-shadow: 
+    -7px -7px 0 black,
+     7px -7px 0 black,
+    -7px  7px 0 black,
+     7px  7px 0 black;
+}
+
+/* Borde negro grueso (ya lo tenés pero lo hacemos como clase reutilizable) */
+.borde-negro {
+  text-shadow:
+    -7px -7px 0 black,
+     7px -7px 0 black,
+    -7px  7px 0 black,
+     7px  7px 0 black;
+}
+
+/* Brillo alrededor del borde — ORO */
+.brillo-oro-borde {
+  text-shadow:
+    /* Borde negro */
+    -7px -7px 0 black,
+     7px -7px 0 black,
+    -7px  7px 0 black,
+     7px  7px 0 black,
+    /* Brillo externo */
+    0 0 20px gold,
+    0 0 35px gold,
+    0 0 50px orange,
+    0 0 70px rgb(255, 200, 0);
+}
+
+/* Brillo alrededor del borde — AQUA */
+.brillo-aqua-borde {
+  text-shadow:
+    /* Borde negro */
+    -7px -7px 0 black,
+     7px -7px 0 black,
+    -7px  7px 0 black,
+     7px  7px 0 black,
+    /* Brillo externo */
+    0 0 20px aquamarine,
+    0 0 35px aquamarine,
+    0 0 50px cyan,
+    0 0 70px rgb(0, 255, 255);
+}
+
+/* === SECCIÓN INFO MUSEO === */
+.seccion-info-museo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom right, #000, #111 40%, #1a1a1a);
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  padding: 60px 40px;
+  gap: 50px;
+}
+
+
+.info-texto {
+  width: 45%;
+  color: white;
+  font-family: 'Oswald', sans-serif;
+}
+
+.info-texto h2 {
+  font-size: 55px;
+  margin-bottom: 30px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 
+    0 0 8px rgba(255,255,255,0.4),
+    0 0 12px rgba(255,255,255,0.2);
+}
+
+.info-item {
+  margin-bottom: 30px;
+}
+
+.info-item h3 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #e5e5e5;
+  text-shadow: 0 0 6px rgba(255,255,255,0.3);
+}
+
+.info-item p {
+  font-size: 22px;
+  color: #ccc;
+}
+
+.cerrado {
+  color: #ff4444;
+  font-weight: bold;
+  text-shadow: 
+    0 0 6px rgba(255,0,0,0.8),
+    0 0 12px rgba(255,0,0,0.4);
+}
+
+.info-mapa {
+  width: 55%;
+}
+
+.mapa-frame {
+  background: radial-gradient(circle at center, #222 0%, #111 80%);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  box-shadow:
+    0 0 15px rgba(255, 255, 255, 0.1),
+    0 0 40px rgba(0, 0, 0, 0.7) inset;
+}
+
+.mapa-frame img {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid #666;
+}
+
+
+@media (max-width: 900px) {
+  .seccion-info-museo {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .info-texto, .info-mapa {
+    width: 100%;
+  }
+
+  .info-texto h2 {
+    font-size: 40px;
+  }
+}
+
+
+.album-bond {
+  padding: 60px;
+  background: linear-gradient(to bottom, #0a0a0a, #111, #0d0d0d);
+  font-family: 'Oswald', sans-serif;
+  color: white;
+}
+
+.album-titulo {
+  text-align: center;
+  font-size: 50px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 40px;
+  text-shadow:
+    0 0 12px rgba(255,255,255,0.25),
+    0 0 18px rgba(255,255,255,0.15);
+}
+
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 35px;
+}
+
+
+.foto-item {
+  background: #131313;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  transition: 0.4s ease;
+  box-shadow:
+    0 0 10px rgba(255,255,255,0.1),
+    inset 0 0 20px rgba(0,0,0,0.9);
+}
+
+
+.foto-item img {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid #444;
+  transition: 0.3s ease;
+}
+
+
+.foto-item:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 0 15px rgba(255,255,255,0.2),
+    0 0 30px rgba(255,255,255,0.1),
+    inset 0 0 25px rgba(255,255,255,0.05);
+}
+
+.foto-item:hover img {
+  filter: brightness(1.15);
+}
+
+.foto-item h3 {
+  font-size: 24px;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  color: #e5e5e5;
+  text-shadow: 0 0 5px rgba(255,255,255,0.3);
+}
+
+.foto-item p {
+  font-size: 18px;
+  color: #bfbfbf;
+}
+
+@media (max-width: 600px) {
+  .album-titulo {
+    font-size: 34px;
+  }
+
+  .album-bond {
+    padding: 30px 20px;
+  }
+}
+
+/* === APARTADO DE VÍDEOS === */
+.videos-bond {
+  padding: 60px 40px;
+  background: #111;
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  text-align: center;
+}
+
+.videos-bond h2 {
+  font-size: 48px;
+  margin-bottom: 40px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.videos-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.video-item {
+  width: 45%;
+  min-width: 300px;
+  margin-bottom: 40px;
+}
+
+.video-item iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border: 2px solid #444;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-item:hover iframe {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+.video-item h3 {
+  font-size: 24px;
+  margin-top: 15px;
+  color: #ccc;
+  text-shadow: 0 0 6px rgba(255,255,255,0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .video-item {
+    width: 100%;
+  }
+
+  .videos-bond h2 {
+    font-size: 34px;
+  }
+}
+
+.boton-puntuacion {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.btn-puntuar {
+  background: gold;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-size: 25px;
+  color: black;
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  transition: 0.3s;
+  box-shadow: 0 0 10px gold;
+}
+
+.btn-puntuar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px gold;
+}
+
+.titulo-form {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 50px;
+  color: white;
+  font-family: 'Oswald', sans-serif;
+}
+
+.form-puntuacion {
+  width: 400px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #111;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.form-puntuacion label {
+  color: white;
+  font-size: 20px;
+}
+
+.form-puntuacion input,
+.form-puntuacion select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.form-puntuacion button {
+  padding: 12px;
+  margin-top: 10px;
+  background: gold;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-puntuacion button:hover {
+  transform: scale(1.05);
+}
+
+.volver-inicio {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn-volver {
+  font-size: 20px;
+  color: black;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.gracias {
+  text-align: center;
+  margin-top: 100px;
+  color: white;
+  font-size: 60px;
+  font-family: 'Oswald';
+}
+
+.footer {
+  background: #111;
+  color: white;
+  padding: 40px 20px;
+  margin-top: 60px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-section h3 {
+  margin-bottom: 10px;
+  color: #c29b00;
+}
+
+.social-links {
+  list-style: none;
+  padding: 0;
+}
+
+.social-links li {
+  margin: 5px 0;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: #ccc;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: white;
+  text-shadow: 0 0 10px #c29b00;
+}
+
+.img-box img {
+  width: 160px;
+  border-radius: 10px;
+  border: 2px solid #c29b00;
+  box-shadow: 0 0 12px #c29b00;
+}
+
+/* Pie inferior */
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #888;
+}
+

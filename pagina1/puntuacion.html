@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Puntuar Página</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 class="titulo-form">Puntúa Nuestra Página ⭐</h1>
+
+<form class="form-puntuacion" action="script.php" method="POST">
+    <label>Nombre:</label>
+    <input type="text" name="nombre" required>
+
+    <label>Apellido:</label>
+    <input type="text" name="apellido" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <label>Puntuación (1 a 5):</label>
+    <select name="puntuacion" required>
+        <option value="1">1 ⭐</option>
+        <option value="2">2 ⭐⭐</option>
+        <option value="3">3 ⭐⭐⭐</option>
+        <option value="4">4 ⭐⭐⭐⭐</option>
+        <option value="5">5 ⭐⭐⭐⭐⭐</option>
+    </select>
+
+    <button type="submit">Enviar Puntuación</button>
+</form>
+
+<div class="volver-inicio">
+  <a href="index.html" class="btn-volver">Volver al Inicio</a>
+</div>
+
+</body>
+</html>
